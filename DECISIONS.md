@@ -78,7 +78,11 @@ hubiera añadido ni permitía ver el contenido. Se abre al añadir y desde la ca
 tercera vista. Usa `<dialog>` nativo, sin librerías.
 
 Como el API solo devuelve un número, los productos se guardan en el navegador: el panel muestra lo
-añadido desde él. No permite quitar productos porque el API no lo admite.
+añadido desde él, y permite cambiar cantidades y eliminar, con el subtotal recalculado.
+
+Sumar una unidad llama al API igual que «Añadir». Restar y eliminar solo cambian la cesta del
+navegador, porque el API no ofrece esas operaciones; con un API que las admitiera habría que
+llamarlo también ahí.
 
 ## 5. Estilos: Tailwind CSS
 

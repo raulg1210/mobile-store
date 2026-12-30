@@ -59,22 +59,51 @@ export function createCartStore({ getStorage = () => localStorage } = {}) {
   const count = persisted(COUNT_KEY, toCount, getStorage)
   const items = persisted(ITEMS_KEY, toItems, getStorage)
 
+  const notify = () => listeners.forEach((listener) => listener())
+  const saveItems = (next) => items.write(JSON.stringify(next))
+  const addToCount = (amount) => count.write(String(Math.max(0, count.read() + amount)))
+
+  // Aplica un cambio a la línea de esa variante y devuelve la línea anterior.
+  function updateLine(product, change) {
+    const current = items.read()
+    const line = current.find((item) => sameVariant(item, product))
+    saveItems(current.map((item) => (item === line ? change(item) : item)).filter(Boolean))
+    return line
+  }
+
   // El API devuelve lo añadido en cada petición, así que se suma (ver DECISIONS.md).
   function add(amount, product) {
-    count.write(String(count.read() + amount))
+    addToCount(amount)
 
     if (product) {
-      const current = items.read()
-      const exists = current.some((item) => sameVariant(item, product))
-      const next = exists
-        ? current.map((item) =>
-            sameVariant(item, product) ? { ...item, quantity: item.quantity + amount } : item,
-          )
-        : [...current, { ...product, quantity: amount }]
-      items.write(JSON.stringify(next))
+      const line = updateLine(product, (item) => ({ ...item, quantity: item.quantity + amount }))
+      if (!line) saveItems([...items.read(), { ...product, quantity: amount }])
     }
 
-    listeners.forEach((listener) => listener())
+    notify()
+  }
+
+  // Restar y eliminar solo cambian la cesta del navegador: el API no lo permite.
+  function decrease(product) {
+    const line = updateLine(product, (item) => ({
+      ...item,
+      quantity: Math.max(1, item.quantity - 1),
+    }))
+    if (line?.quantity > 1) addToCount(-1)
+    notify()
+  }
+
+  function remove(product) {
+    const line = updateLine(product, () => null)
+    if (line) addToCount(-line.quantity)
+    notify()
+  }
+
+  // Unidades contadas de las que no se guardó el producto.
+  function discardUnknown() {
+    const known = items.read().reduce((sum, item) => sum + item.quantity, 0)
+    count.write(String(known))
+    notify()
   }
 
   // También escucha los cambios hechos desde otras pestañas.
@@ -87,7 +116,15 @@ export function createCartStore({ getStorage = () => localStorage } = {}) {
     }
   }
 
-  return { read: count.read, readItems: items.read, add, subscribe }
+  return {
+    read: count.read,
+    readItems: items.read,
+    add,
+    decrease,
+    remove,
+    discardUnknown,
+    subscribe,
+  }
 }
 
 export const cartStore = createCartStore()

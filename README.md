@@ -10,7 +10,7 @@ Miniaplicación para comprar dispositivos móviles. Es una SPA con dos vistas:
 - Listado adaptativo, con un máximo de cuatro productos por fila y paginación opcional.
 - Búsqueda en tiempo real por marca y modelo.
 - Detalle del producto con selección de almacenamiento y color.
-- Contador de la cesta persistido y panel lateral con su contenido.
+- Contador de la cesta persistido y panel lateral para ver, cambiar cantidades y eliminar.
 - Caché en el navegador de las respuestas del API durante 1 hora.
 
 ## Puesta en marcha

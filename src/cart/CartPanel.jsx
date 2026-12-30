@@ -1,10 +1,13 @@
 import { useEffect, useId, useRef } from 'react'
 import { formatPrice } from '../products/formatPrice'
+import CartLine from './CartLine'
+import { cartStore } from './cartStore'
 import { useCartCount, useCartItems } from './useCart'
 
 // <dialog> nativo: retiene el foco, se cierra con Escape y lo devuelve al botón de origen.
 export default function CartPanel({ justAdded, onClose }) {
   const dialog = useRef(null)
+  const closeButton = useRef(null)
   const titleId = useId()
   const items = useCartItems()
   const count = useCartCount()
@@ -32,7 +35,13 @@ export default function CartPanel({ justAdded, onClose }) {
           <h2 id={titleId} className="uppercase">
             {justAdded ? 'Añadido a la cesta' : 'Cesta'}
           </h2>
-          <button type="button" aria-label="Cerrar" onClick={close} className="px-2 text-lg">
+          <button
+            ref={closeButton}
+            type="button"
+            aria-label="Cerrar"
+            onClick={close}
+            className="px-2 text-lg"
+          >
             ✕
           </button>
         </div>
@@ -41,19 +50,12 @@ export default function CartPanel({ justAdded, onClose }) {
 
         <ul className="mt-6 flex-1 space-y-5 overflow-y-auto">
           {items.map((item) => (
-            <li key={`${item.id}-${item.storageCode}-${item.colorCode}`} className="flex gap-4">
-              <img src={item.imgUrl} alt="" className="h-24 w-20 object-contain" />
-              <div>
-                <p className="uppercase">
-                  {item.brand} {item.model}
-                </p>
-                <p className="mt-1 text-neutral-500 uppercase">
-                  {[item.storageName, item.colorName].filter(Boolean).join(' · ')}
-                </p>
-                <p className="mt-1">{formatPrice(item.price)}</p>
-                <p className="mt-1 text-neutral-500">Cantidad: {item.quantity}</p>
-              </div>
-            </li>
+            <CartLine
+              key={`${item.id}-${item.storageCode}-${item.colorCode}`}
+              item={item}
+              // Al desaparecer la línea, el foco pasa a «Cerrar».
+              onRemoved={() => closeButton.current.focus()}
+            />
           ))}
         </ul>
 
@@ -61,14 +63,17 @@ export default function CartPanel({ justAdded, onClose }) {
           <p className="mt-4 text-neutral-500">
             {unknown === 1
               ? '1 unidad añadida antes no tiene detalle guardado.'
-              : `${unknown} unidades añadidas antes no tienen detalle guardado.`}
+              : `${unknown} unidades añadidas antes no tienen detalle guardado.`}{' '}
+            <button type="button" onClick={cartStore.discardUnknown} className="underline">
+              Descartar
+            </button>
           </p>
         )}
 
         {items.length > 0 && (
           <div className="mt-4 border-t border-black pt-4">
             <p className="flex justify-between uppercase">
-              <span>Total</span> <span>{formatPrice(total)}</span>
+              <span>Subtotal</span> <span>{formatPrice(total)}</span>
             </p>
             {unpriced && (
               <p className="mt-1 text-neutral-500">Sin contar los productos sin precio.</p>

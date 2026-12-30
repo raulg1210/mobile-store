@@ -94,4 +94,40 @@ describe('contador de la cesta', () => {
 
     expect(createCartStore().readItems()).toEqual([])
   })
+
+  const withTwo = () => {
+    const store = createCartStore()
+    store.add(2, phone)
+    store.add(1, { ...phone, colorCode: 3 })
+    return store
+  }
+
+  it('resta unidades sin dejar una línea por debajo de una', () => {
+    const store = withTwo()
+
+    store.decrease(phone)
+    store.decrease(phone)
+
+    expect(store.readItems()[0]).toMatchObject({ quantity: 1 })
+    expect(store.read()).toBe(2)
+  })
+
+  it('elimina una línea entera y descuenta sus unidades', () => {
+    const store = withTwo()
+
+    store.remove(phone)
+
+    expect(store.readItems()).toMatchObject([{ colorCode: 3 }])
+    expect(store.read()).toBe(1)
+  })
+
+  it('descarta las unidades sin detalle', () => {
+    localStorage.setItem(KEY, '2')
+    const store = createCartStore()
+    store.add(1, phone)
+
+    store.discardUnknown()
+
+    expect(store.read()).toBe(1)
+  })
 })
