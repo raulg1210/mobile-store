@@ -1,7 +1,10 @@
+import { BrowserRouter } from 'react-router'
+import AppRoutes from './AppRoutes'
+
 export default function App() {
   return (
-    <main className="p-6">
-      <h1 className="text-sm tracking-widest uppercase">mobile-store</h1>
-    </main>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   )
 }
