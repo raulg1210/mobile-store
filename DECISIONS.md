@@ -1,0 +1,63 @@
+# Decisiones
+
+Cada apartado recoge qué se decidió, por qué y qué se descartó. Algunas partes todavía no están
+implementadas; el plan del [README](README.md) indica el avance.
+
+Criterio general: cumplir el enunciado sin sobreingeniería, dejando puntos claros por donde crecer.
+
+## 1. Base: React, Vite y JavaScript
+
+React es la opción más conocida y con más ecosistema. Preact pesa menos, pero con dos vistas la
+diferencia apenas se nota y algunas librerías necesitan `preact/compat`. Se usa JavaScript porque
+el enunciado habla de JS ES6.
+
+## 2. Rutas: React Router 7
+
+Dos rutas (`/` y `/product/:id`) con direcciones normales, sin `#`. Se descarta la versión 8 porque
+exige una versión de Node más reciente, y wouter porque ofrece menos margen para crecer.
+
+Al publicar, el servidor debe devolver `index.html` para cualquier ruta.
+
+## 3. Datos: caché propia sobre `localStorage`
+
+Cada respuesta del API se guarda con su hora y caduca a la hora (configurable). Las pantallas piden
+datos sin saber si vienen de la caché o de la red. Un dato caducado no se muestra, y un fallo de
+`localStorage` no impide usar la aplicación.
+
+TanStack Query habría sido válido. Se descarta porque son dos consultas y la caché es justo uno de
+los puntos que se piden.
+
+## 4. Cesta: el contador se suma en el cliente
+
+El API cuenta por cookie de sesión. Desde otro dominio el navegador no puede enviarla (el API
+responde `Access-Control-Allow-Origin: *`), así que cada petición devuelve `count: 1`. Se suma cada
+`count` recibido y se guarda en `localStorage`, sin caducidad.
+
+Si el API pasara a devolver el total acumulado, habría que mostrar su valor en lugar de sumarlo.
+
+## 5. Estilos: Tailwind CSS
+
+Estética minimalista de tienda de moda: blanco y negro, mucho espacio y la foto como protagonista.
+Máximo cuatro productos por fila.
+
+## 6. Organización por funcionalidad
+
+`app/` (arranque y configuración), `products/`, `cart/` y `shared/`. Las pantallas no llaman al API
+ni a `localStorage` directamente. Los tests van junto al archivo que prueban. Una arquitectura
+hexagonal sería excesiva para este tamaño.
+
+## 7. Pruebas: Vitest, Testing Library y MSW
+
+MSW simula el API a nivel de red: las respuestas se definen una sola vez y los tests siguen siendo
+válidos aunque cambie la forma de hacer las peticiones. Ningún test sale a internet. La cobertura
+obligatoria se limita a lo crítico: caché, búsqueda, selectores, contador y datos irregulares.
+
+## 8. Calidad: ESLint, Prettier y Conventional Commits
+
+## Mejoras futuras
+
+- Integración continua que ejecute `lint`, `test` y `build` en cada push.
+- Cobertura mínima para el resto del código.
+- TypeScript.
+- TanStack Query si crecen las consultas al API.
+- Pruebas de extremo a extremo con Playwright.

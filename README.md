@@ -5,21 +5,43 @@ Miniaplicación para comprar dispositivos móviles. Es una SPA con dos vistas:
 - **Listado de productos**, con búsqueda en tiempo real por marca y modelo.
 - **Detalle de producto**, con selección de almacenamiento y color para añadirlo a la cesta.
 
-## Estado
+## Puesta en marcha
 
-En construcción. Las instrucciones para ejecutar el proyecto se añadirán junto con el código.
+Requisitos: Node 22.18 o superior (o 24+).
 
-## Tecnologías previstas
+```bash
+npm install
+npm start
+```
 
-- React y JavaScript (ES6+), con Vite
-- React Router
-- Tailwind CSS
-- Vitest, React Testing Library y MSW para las pruebas
-- ESLint y Prettier
+La aplicación queda en http://localhost:5173.
+
+| Comando                 | Qué hace                               |
+| ----------------------- | -------------------------------------- |
+| `npm start`             | Modo desarrollo                        |
+| `npm run build`         | Compilación para producción en `dist/` |
+| `npm run preview`       | Sirve la versión compilada             |
+| `npm test`              | Ejecuta los tests                      |
+| `npm run test:coverage` | Tests con informe de cobertura         |
+| `npm run lint`          | Comprobación del código                |
+| `npm run format`        | Da formato al código                   |
+
+## Configuración
+
+Opcional. Copia `.env.example` como `.env`.
+
+| Variable            | Valor por defecto                        |
+| ------------------- | ---------------------------------------- |
+| `VITE_API_BASE_URL` | `https://itx-frontend-test.onrender.com` |
+
+## Tecnologías
+
+React, JavaScript (ES6+), Vite, React Router, Tailwind CSS, Vitest, Testing Library, MSW, ESLint y
+Prettier. El porqué de cada elección está en [DECISIONS.md](DECISIONS.md).
 
 ## Plan de trabajo
 
-- [ ] Base del proyecto y scripts (`start`, `build`, `test`, `lint`)
+- [x] Base del proyecto y scripts (`start`, `build`, `test`, `lint`)
 - [ ] Cliente del API y caché de 1 hora
 - [ ] Cabecera, breadcrumbs y rutas
 - [ ] Listado y búsqueda
