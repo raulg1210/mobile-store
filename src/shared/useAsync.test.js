@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { useAsync } from './useAsync'
 
 const deferred = () => {
@@ -15,7 +15,7 @@ describe('useAsync', () => {
     const { result } = renderHook(() => useAsync(load))
 
     expect(result.current.loading).toBe(true)
-    await waitFor(() => expect(result.current).toEqual({ data: 'dato', loading: false }))
+    await waitFor(() => expect(result.current).toMatchObject({ data: 'dato', loading: false }))
   })
 
   it('expone el error', async () => {
@@ -24,7 +24,7 @@ describe('useAsync', () => {
 
     const { result } = renderHook(() => useAsync(load))
 
-    await waitFor(() => expect(result.current).toEqual({ error, loading: false }))
+    await waitFor(() => expect(result.current).toMatchObject({ error, loading: false }))
   })
 
   it('descarta la respuesta de una petición ya sustituida', async () => {
@@ -39,5 +39,15 @@ describe('useAsync', () => {
     await act(async () => first.resolve('viejo'))
 
     expect(result.current.data).toBe('nuevo')
+  })
+
+  it('repite la carga al reintentar', async () => {
+    const load = vi.fn().mockRejectedValueOnce(new Error()).mockResolvedValue('dato')
+    const { result } = renderHook(() => useAsync(load))
+    await waitFor(() => expect(result.current.error).toBeDefined())
+
+    act(() => result.current.retry())
+
+    await waitFor(() => expect(result.current.data).toBe('dato'))
   })
 })

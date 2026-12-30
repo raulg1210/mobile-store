@@ -43,6 +43,15 @@ Revisados los 100 productos del API:
 - Hay productos sin precio. Se marcan como desconocido, no como 0.
 - `dimentions` y `secondaryCmera` se renombran dentro de la aplicación.
 
+### Búsqueda
+
+El API no tiene búsqueda, así que se filtra en el navegador a cada letra. Coincide un producto si
+todas las palabras escritas aparecen en «marca modelo», en cualquier orden y sin distinguir
+mayúsculas ni acentos. El texto queda en la dirección (`?q=`) y se conserva al volver del detalle.
+
+El router se usa sin transiciones (`useTransitions={false}`): con ellas el cursor saltaba al final
+al escribir en medio del texto.
+
 ## 4. Cesta: el contador se suma en el cliente
 
 El API cuenta por cookie de sesión. Desde otro dominio el navegador no puede enviarla (el API

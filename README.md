@@ -45,7 +45,7 @@ Prettier. El porqué de cada elección está en [DECISIONS.md](DECISIONS.md).
 - [x] Base del proyecto y scripts (`start`, `build`, `test`, `lint`)
 - [x] Cliente del API y caché de 1 hora
 - [x] Cabecera, breadcrumbs y rutas
-- [ ] Listado y búsqueda
+- [x] Listado y búsqueda
 - [ ] Detalle de producto
 - [ ] Cesta
 - [ ] Estados de carga y error, revisión final y documentación

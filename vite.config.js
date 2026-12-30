@@ -12,6 +12,7 @@ export default defineConfig({
       exclude: ['src/test/**', 'src/main.jsx'],
       // Mínimos solo para lo crítico.
       thresholds: {
+        'src/products/filterProducts.js': { lines: 90, branches: 90, functions: 90 },
         'src/shared/cache.js': { lines: 90, branches: 90, functions: 90 },
         'src/products/normalizeProduct.js': { lines: 90, branches: 90, functions: 90 },
       },

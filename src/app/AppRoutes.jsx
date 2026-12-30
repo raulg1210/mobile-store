@@ -2,11 +2,13 @@ import { Navigate, Route, Routes } from 'react-router'
 import ProductDetailPage from '../products/ProductDetailPage'
 import ProductListPage from '../products/ProductListPage'
 import Header from '../shared/Header'
+import ScrollToTop from '../shared/ScrollToTop'
 import AppBreadcrumbs from './AppBreadcrumbs'
 
 export default function AppRoutes() {
   return (
     <>
+      <ScrollToTop />
       {/* El contador se conectará con la cesta en su épica. */}
       <Header cartCount={0}>
         <AppBreadcrumbs />

@@ -1,6 +1,7 @@
 import { useMatch } from 'react-router'
 import { useProduct } from '../products/useProduct'
 import Breadcrumbs from '../shared/Breadcrumbs'
+import { useListPath } from '../shared/useListPath'
 
 const HOME = { label: 'Inicio', to: '/' }
 
@@ -8,7 +9,9 @@ function ProductBreadcrumbs({ id }) {
   const { data: product } = useProduct(id)
   const label = product ? `${product.brand} ${product.model}` : 'Producto'
 
-  return <Breadcrumbs items={[HOME, { label }]} />
+  const home = { ...HOME, to: useListPath() }
+
+  return <Breadcrumbs items={[home, { label }]} />
 }
 
 export default function AppBreadcrumbs() {
