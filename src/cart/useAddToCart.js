@@ -2,15 +2,16 @@ import { useState } from 'react'
 import { addToCart } from './cartApi'
 import { cartStore } from './cartStore'
 
-// status: 'idle' | 'adding' | 'added' | 'error'
-export function useAddToCart() {
+// status: 'idle' | 'adding' | 'error'
+export function useAddToCart(onAdded) {
   const [status, setStatus] = useState('idle')
 
-  async function add(selection) {
+  async function add(product) {
     setStatus('adding')
     try {
-      cartStore.add(await addToCart(selection))
-      setStatus('added')
+      cartStore.add(await addToCart(product), product)
+      setStatus('idle')
+      onAdded()
     } catch {
       setStatus('error')
     }

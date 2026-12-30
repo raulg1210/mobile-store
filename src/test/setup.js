@@ -13,3 +13,12 @@ afterEach(() => {
 })
 
 afterAll(() => server.close())
+
+// jsdom todavía no implementa la apertura y el cierre de <dialog>.
+HTMLDialogElement.prototype.showModal = function () {
+  this.open = true
+}
+HTMLDialogElement.prototype.close = function () {
+  this.open = false
+  this.dispatchEvent(new Event('close'))
+}

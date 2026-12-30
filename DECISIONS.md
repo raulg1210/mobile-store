@@ -72,6 +72,15 @@ es un solo número. También se actualiza si se añade desde otra pestaña.
 
 En el detalle queda marcada la primera opción de cada selector, también cuando hay varias.
 
+### Panel de la cesta
+
+No lo pide el enunciado. Se añade porque el contador por sí solo no dejaba claro que el producto se
+hubiera añadido ni permitía ver el contenido. Se abre al añadir y desde la cabecera, sin ser una
+tercera vista. Usa `<dialog>` nativo, sin librerías.
+
+Como el API solo devuelve un número, los productos se guardan en el navegador: el panel muestra lo
+añadido desde él. No permite quitar productos porque el API no lo admite.
+
 ## 5. Estilos: Tailwind CSS
 
 Estética minimalista de tienda de moda: blanco y negro, mucho espacio y la foto como protagonista.

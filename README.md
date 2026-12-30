@@ -51,4 +51,5 @@ Prettier. El porqué de cada elección está en [DECISIONS.md](DECISIONS.md).
 - [x] Paginación configurable
 - [x] Detalle de producto
 - [x] Cesta
+- [x] Panel lateral con el contenido de la cesta
 - [ ] Estados de carga y error, revisión final y documentación

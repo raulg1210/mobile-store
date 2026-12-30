@@ -3,3 +3,19 @@
 @theme {
   --font-sans: Helvetica, Arial, sans-serif;
 }
+
+.cart-panel[open] {
+  animation: slide-in 200ms ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-panel[open] {
+    animation: none;
+  }
+}

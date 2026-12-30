@@ -50,6 +50,7 @@ describe('añadir a la cesta', () => {
 
     await add()
     await screen.findByText('Añadido a la cesta')
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar' }))
     await add()
     expect(await screen.findByText('Cesta (2)')).toBeInTheDocument()
 
@@ -84,9 +85,12 @@ describe('añadir a la cesta', () => {
 
     await add()
 
-    expect(screen.getByRole('button', { name: 'Añadiendo…' })).toBeDisabled()
+    const button = screen.getByRole('button', { name: 'Añadiendo…' })
+    expect(button).toHaveAttribute('aria-disabled', 'true')
+    await userEvent.click(button)
     await vi.waitFor(() => expect(release).toBeDefined())
     release()
+    // El segundo clic no envió otra petición.
     expect(await screen.findByText('Cesta (1)')).toBeInTheDocument()
   })
 })

@@ -55,4 +55,43 @@ describe('contador de la cesta', () => {
 
     expect(listener).toHaveBeenCalledTimes(2)
   })
+
+  const phone = { id: 'a', storageCode: 1, colorCode: 2, brand: 'Acer', model: 'Z6', price: 100 }
+
+  it('empieza sin productos', () => {
+    expect(createCartStore().readItems()).toEqual([])
+  })
+
+  it('agrupa el mismo producto y separa otras variantes', () => {
+    const store = createCartStore()
+
+    store.add(1, phone)
+    store.add(1, phone)
+    store.add(1, { ...phone, colorCode: 3 })
+
+    expect(store.readItems()).toMatchObject([
+      { colorCode: 2, quantity: 2 },
+      { colorCode: 3, quantity: 1 },
+    ])
+    expect(store.read()).toBe(3)
+  })
+
+  it('conserva los productos al recargar', () => {
+    createCartStore().add(1, phone)
+
+    expect(createCartStore().readItems()).toEqual([{ ...phone, quantity: 1 }])
+  })
+
+  it('devuelve la misma lista mientras no cambia', () => {
+    const store = createCartStore()
+    store.add(1, phone)
+
+    expect(store.readItems()).toBe(store.readItems())
+  })
+
+  it.each(['no es json', '{}', 'null'])('ignora una lista estropeada: %s', (stored) => {
+    localStorage.setItem('mobile-store:cart:items', stored)
+
+    expect(createCartStore().readItems()).toEqual([])
+  })
 })
