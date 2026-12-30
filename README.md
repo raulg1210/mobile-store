@@ -30,10 +30,12 @@ La aplicación queda en http://localhost:5173.
 
 Opcional. Copia `.env.example` como `.env`.
 
-| Variable            | Valor por defecto                        |
-| ------------------- | ---------------------------------------- |
-| `VITE_API_BASE_URL` | `https://itx-frontend-test.onrender.com` |
-| `VITE_CACHE_TTL_MS` | `3600000` (1 hora)                       |
+| Variable                 | Valor por defecto                                      |
+| ------------------------ | ------------------------------------------------------ |
+| `VITE_API_BASE_URL`      | `https://itx-frontend-test.onrender.com`               |
+| `VITE_CACHE_TTL_MS`      | `3600000` (1 hora)                                     |
+| `VITE_PAGE_SIZE`         | `24` productos por página                              |
+| `VITE_PAGE_SIZE_OPTIONS` | `12,24,48`, las cantidades que puede elegir el usuario |
 
 ## Tecnologías
 
@@ -46,6 +48,7 @@ Prettier. El porqué de cada elección está en [DECISIONS.md](DECISIONS.md).
 - [x] Cliente del API y caché de 1 hora
 - [x] Cabecera, breadcrumbs y rutas
 - [x] Listado y búsqueda
-- [ ] Detalle de producto
-- [ ] Cesta
+- [x] Paginación configurable
+- [x] Detalle de producto
+- [x] Cesta
 - [ ] Estados de carga y error, revisión final y documentación

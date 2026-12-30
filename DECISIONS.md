@@ -52,6 +52,13 @@ mayúsculas ni acentos. El texto queda en la dirección (`?q=`) y se conserva al
 El router se usa sin transiciones (`useTransitions={false}`): con ellas el cursor saltaba al final
 al escribir en medio del texto.
 
+### Paginación
+
+El enunciado pide mostrar todos los productos del API: todos se pueden recorrer y la búsqueda actúa
+sobre el conjunto completo, pero se muestran por páginas. El usuario elige cuántos ver (12, 24 o 48)
+y el desarrollador configura esas cantidades y la inicial; con una sola, el selector desaparece.
+Página y cantidad van en la dirección, así que se conservan al volver del detalle.
+
 ## 4. Cesta: el contador se suma en el cliente
 
 El API cuenta por cookie de sesión. Desde otro dominio el navegador no puede enviarla (el API
@@ -59,6 +66,11 @@ responde `Access-Control-Allow-Origin: *`), así que cada petición devuelve `co
 `count` recibido y se guarda en `localStorage`, sin caducidad.
 
 Si el API pasara a devolver el total acumulado, habría que mostrar su valor en lugar de sumarlo.
+
+El contador se lee de un pequeño almacén propio con `useSyncExternalStore`, sin librería de estado:
+es un solo número. También se actualiza si se añade desde otra pestaña.
+
+En el detalle queda marcada la primera opción de cada selector, también cuando hay varias.
 
 ## 5. Estilos: Tailwind CSS
 
