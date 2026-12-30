@@ -8,12 +8,12 @@ export default function PageSizeSelector({ options, value, onChange }) {
         <button
           key={option}
           type="button"
-          aria-label={`Ver ${option} por página`}
+          aria-label={option === Infinity ? 'Ver todos' : `Ver ${option} por página`}
           aria-pressed={option === value}
           onClick={() => onChange(option)}
           className="px-1 aria-pressed:border-b aria-pressed:border-black aria-pressed:font-normal"
         >
-          {option}
+          {option === Infinity ? 'Todos' : option}
         </button>
       ))}
     </div>

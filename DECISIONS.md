@@ -1,7 +1,6 @@
 # Decisiones
 
-Cada apartado recoge qué se decidió, por qué y qué se descartó. Algunas partes todavía no están
-implementadas; el plan del [README](README.md) indica el avance.
+Cada apartado recoge qué se decidió, por qué y qué se descartó.
 
 Criterio general: cumplir el enunciado sin sobreingeniería, dejando puntos claros por donde crecer.
 
@@ -54,10 +53,10 @@ al escribir en medio del texto.
 
 ### Paginación
 
-El enunciado pide mostrar todos los productos del API: todos se pueden recorrer y la búsqueda actúa
-sobre el conjunto completo, pero se muestran por páginas. El usuario elige cuántos ver (12, 24 o 48)
-y el desarrollador configura esas cantidades y la inicial; con una sola, el selector desaparece.
-Página y cantidad van en la dirección, así que se conservan al volver del detalle.
+El enunciado pide mostrar todos los productos del API, así que por defecto se muestran todos. El
+usuario puede paginar de 12, 24 o 48, y el desarrollador configura esas cantidades y la inicial; con
+una sola, el selector desaparece. Página y cantidad van en la dirección, así que se conservan al
+volver del detalle. Las imágenes se cargan según se ven (`loading="lazy"`).
 
 ## 4. Cesta: el contador se suma en el cliente
 

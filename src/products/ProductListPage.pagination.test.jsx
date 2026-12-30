@@ -32,8 +32,27 @@ beforeEach(() => {
 })
 
 describe('paginación del listado', () => {
-  it('muestra la cantidad por defecto y avanza de página', async () => {
+  it('muestra todos los productos por defecto, sin controles de página', async () => {
     await renderAt()
+
+    expect(cards()).toHaveLength(60)
+    expect(screen.queryByRole('navigation', { name: 'Paginación' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Ver todos' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+  })
+
+  it('permite volver a ver todos', async () => {
+    await renderAt('/?ver=12&page=2')
+
+    await click('Ver todos')
+
+    expect(cards()).toHaveLength(60)
+  })
+
+  it('pagina y avanza de página', async () => {
+    await renderAt('/?ver=24')
     expect(cards()).toHaveLength(24)
 
     await click('Siguiente')
@@ -43,7 +62,7 @@ describe('paginación del listado', () => {
   })
 
   it('no permite salir de los límites', async () => {
-    await renderAt()
+    await renderAt('/?ver=24')
     expect(screen.getByRole('button', { name: 'Anterior' })).toBeDisabled()
 
     await click('Siguiente')
@@ -53,7 +72,7 @@ describe('paginación del listado', () => {
   })
 
   it('permite elegir cuántos ver y vuelve a la primera página', async () => {
-    await renderAt('/?page=2')
+    await renderAt('/?ver=24&page=2')
 
     await click('Ver 48 por página')
 
@@ -68,7 +87,7 @@ describe('paginación del listado', () => {
   it('ignora una cantidad que no está entre las permitidas', async () => {
     await renderAt('/?ver=1000')
 
-    expect(cards()).toHaveLength(24)
+    expect(cards()).toHaveLength(60)
   })
 
   it('busca en todos los productos y vuelve a la primera página', async () => {
@@ -81,7 +100,7 @@ describe('paginación del listado', () => {
   })
 
   it('conserva la página al volver del detalle', async () => {
-    await renderAt('/?page=3')
+    await renderAt('/?ver=24&page=3')
 
     await userEvent.click(within(cards()[0]).getByRole('link'))
     await userEvent.click(screen.getByRole('link', { name: 'Volver al listado' }))

@@ -6,13 +6,19 @@ export function positiveNumber(value, fallback) {
   return number > 0 ? number : fallback
 }
 
+// «all» significa todos los productos en una sola página.
+export const ALL = 'all'
+
+export function toPageSize(value) {
+  if (value?.trim() === ALL) return Infinity
+  const number = Number(value)
+  return Number.isInteger(number) && number > 0 ? number : null
+}
+
 // Cantidad por defecto y cantidades que puede elegir el usuario. Con una sola opción no hay selector.
-export function pageSizes(value, list = '12,24,48') {
-  const size = Math.floor(positiveNumber(value, 24))
-  const allowed = list
-    .split(',')
-    .map(Number)
-    .filter((option) => Number.isInteger(option) && option > 0)
+export function pageSizes(value, list = '12,24,48,all') {
+  const size = toPageSize(value) ?? Infinity
+  const allowed = list.split(',').map(toPageSize).filter(Boolean)
   const options = [...new Set([size, ...allowed])].sort((a, b) => a - b)
   return { size, options }
 }

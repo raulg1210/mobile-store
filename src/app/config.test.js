@@ -10,8 +10,8 @@ describe('configuración', () => {
     expect(positiveNumber(value, 3600000)).toBe(3600000)
   })
 
-  it('usa 12, 24 y 48 productos por página, con 24 por defecto', () => {
-    expect(pageSizes()).toEqual({ size: 24, options: [12, 24, 48] })
+  it('muestra todos por defecto y permite 12, 24 o 48', () => {
+    expect(pageSizes()).toEqual({ size: Infinity, options: [12, 24, 48, Infinity] })
   })
 
   it('admite las cantidades que indique el desarrollador', () => {

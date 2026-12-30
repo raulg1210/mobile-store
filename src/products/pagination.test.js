@@ -20,6 +20,10 @@ describe('paginación', () => {
     expect(paginate(items, requested, 12).page).toBe(expected)
   })
 
+  it('con «todos» deja una sola página', () => {
+    expect(paginate(items, 3, Infinity)).toEqual({ items, page: 1, pageCount: 1 })
+  })
+
   it('tiene una página aunque no haya elementos', () => {
     expect(paginate([], 1, 12)).toEqual({ items: [], page: 1, pageCount: 1 })
   })

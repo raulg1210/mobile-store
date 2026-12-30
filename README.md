@@ -5,6 +5,14 @@ Miniaplicación para comprar dispositivos móviles. Es una SPA con dos vistas:
 - **Listado de productos**, con búsqueda en tiempo real por marca y modelo.
 - **Detalle de producto**, con selección de almacenamiento y color para añadirlo a la cesta.
 
+## Funcionalidades
+
+- Listado adaptativo, con un máximo de cuatro productos por fila y paginación opcional.
+- Búsqueda en tiempo real por marca y modelo.
+- Detalle del producto con selección de almacenamiento y color.
+- Contador de la cesta persistido y panel lateral con su contenido.
+- Caché en el navegador de las respuestas del API durante 1 hora.
+
 ## Puesta en marcha
 
 Requisitos: Node 22.18 o superior (o 24+).
@@ -30,26 +38,20 @@ La aplicación queda en http://localhost:5173.
 
 Opcional. Copia `.env.example` como `.env`.
 
-| Variable                 | Valor por defecto                                      |
-| ------------------------ | ------------------------------------------------------ |
-| `VITE_API_BASE_URL`      | `https://itx-frontend-test.onrender.com`               |
-| `VITE_CACHE_TTL_MS`      | `3600000` (1 hora)                                     |
-| `VITE_PAGE_SIZE`         | `24` productos por página                              |
-| `VITE_PAGE_SIZE_OPTIONS` | `12,24,48`, las cantidades que puede elegir el usuario |
+| Variable                 | Valor por defecto                                          |
+| ------------------------ | ---------------------------------------------------------- |
+| `VITE_API_BASE_URL`      | `https://itx-frontend-test.onrender.com`                   |
+| `VITE_CACHE_TTL_MS`      | `3600000` (1 hora)                                         |
+| `VITE_PAGE_SIZE`         | `all`, todos los productos                                 |
+| `VITE_PAGE_SIZE_OPTIONS` | `12,24,48,all`, las cantidades que puede elegir el usuario |
 
 ## Tecnologías
 
 React, JavaScript (ES6+), Vite, React Router, Tailwind CSS, Vitest, Testing Library, MSW, ESLint y
 Prettier. El porqué de cada elección está en [DECISIONS.md](DECISIONS.md).
 
-## Plan de trabajo
+## Notas
 
-- [x] Base del proyecto y scripts (`start`, `build`, `test`, `lint`)
-- [x] Cliente del API y caché de 1 hora
-- [x] Cabecera, breadcrumbs y rutas
-- [x] Listado y búsqueda
-- [x] Paginación configurable
-- [x] Detalle de producto
-- [x] Cesta
-- [x] Panel lateral con el contenido de la cesta
-- [ ] Estados de carga y error, revisión final y documentación
+- El contenido de `dist/` necesita un servidor que devuelva `index.html` para cualquier ruta, de
+  modo que funcione abrir directamente `/product/:id`. `npm run preview` ya lo hace.
+- El API está en un alojamiento que puede tardar en responder a la primera petición.

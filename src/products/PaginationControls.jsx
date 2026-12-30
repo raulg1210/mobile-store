@@ -1,4 +1,6 @@
 export default function PaginationControls({ page, pageCount, onPage }) {
+  if (pageCount < 2) return null
+
   const button = 'uppercase enabled:hover:underline disabled:text-neutral-300'
 
   return (
