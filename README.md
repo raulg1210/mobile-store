@@ -33,6 +33,7 @@ Opcional. Copia `.env.example` como `.env`.
 | Variable            | Valor por defecto                        |
 | ------------------- | ---------------------------------------- |
 | `VITE_API_BASE_URL` | `https://itx-frontend-test.onrender.com` |
+| `VITE_CACHE_TTL_MS` | `3600000` (1 hora)                       |
 
 ## Tecnologías
 
@@ -42,7 +43,7 @@ Prettier. El porqué de cada elección está en [DECISIONS.md](DECISIONS.md).
 ## Plan de trabajo
 
 - [x] Base del proyecto y scripts (`start`, `build`, `test`, `lint`)
-- [ ] Cliente del API y caché de 1 hora
+- [x] Cliente del API y caché de 1 hora
 - [ ] Cabecera, breadcrumbs y rutas
 - [ ] Listado y búsqueda
 - [ ] Detalle de producto

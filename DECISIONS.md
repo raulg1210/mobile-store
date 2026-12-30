@@ -24,8 +24,24 @@ Cada respuesta del API se guarda con su hora y caduca a la hora (configurable). 
 datos sin saber si vienen de la caché o de la red. Un dato caducado no se muestra, y un fallo de
 `localStorage` no impide usar la aplicación.
 
+Detalles de la implementación:
+
+- Se guarda la respuesta tal como llega y se limpia al leerla, así un cambio en la limpieza no
+  depende de lo ya almacenado.
+- Las llamadas simultáneas al mismo dato comparten una sola petición.
+- No se guardan errores ni respuestas con una forma inesperada.
+
 TanStack Query habría sido válido. Se descarta porque son dos consultas y la caché es justo uno de
 los puntos que se piden.
+
+### Limpieza de los datos
+
+Revisados los 100 productos del API:
+
+- `displaySize` contiene siempre los píxeles y `displayResolution` las pulgadas: están cruzados.
+- Varios campos llegan unas veces como texto y otras como lista; se muestran como texto.
+- Hay productos sin precio. Se marcan como desconocido, no como 0.
+- `dimentions` y `secondaryCmera` se renombran dentro de la aplicación.
 
 ## 4. Cesta: el contador se suma en el cliente
 

@@ -10,6 +10,11 @@ export default defineConfig({
     coverage: {
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/test/**', 'src/main.jsx'],
+      // Mínimos solo para lo crítico.
+      thresholds: {
+        'src/shared/cache.js': { lines: 90, branches: 90, functions: 90 },
+        'src/products/normalizeProduct.js': { lines: 90, branches: 90, functions: 90 },
+      },
     },
   },
 })
